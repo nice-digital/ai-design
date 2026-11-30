@@ -43,6 +43,7 @@ If the tools come from `figma-desktop` rather than `figma`, they read the design
 
 Follow the hard rules above: only on an explicit request, only onto the page they linked, after confirming, as new content. The full check must pass first.
 
+- Lay out components and designs sent to Figma as set out in `guidance/figma-component-documentation.md`.
 - If the write tools are available (`generate_figma_design` to capture the running preview page into a Figma file, or `use_figma`), capture each page at 1200 and 320 wide onto the page the designer linked. Place the new frames in empty space, clear of everything already there, under a heading "From code: <design name> <date>". Nothing already on the page is moved, resized, renamed, regrouped or covered.
 - Before writing, read the page (`get_metadata`) so you know what is there and where the empty space is. If a tool can only write by replacing or clearing content, or cannot be pointed at a specific page, do not use it: say so and give the screenshots instead.
 - Recommend, once, that the designer makes an empty page for this ("a new page called 'From code' keeps it apart from your working pages"). They create it; you do not.
