@@ -1,6 +1,7 @@
 import classnames from "classnames";
 import React, { useId, useRef, useState } from "react";
 import { Input } from "@nice-digital/nds-input";
+import { Tag } from "@nice-digital/nds-tag";
 
 import styles from "./ComboBox.module.scss";
 
@@ -23,6 +24,8 @@ export interface ComboBoxProps {
 	minLength?: number;
 	/** The most suggestions shown at once */
 	maxResults?: number;
+	/** Show the chosen suggestion as a removable tag under the field, and clear the field ready for another */
+	showSelectedTag?: boolean;
 	/** Called when someone chooses a suggestion */
 	onSelect?: (option: string) => void;
 	className?: string;
@@ -44,6 +47,7 @@ export const ComboBox: React.FC<ComboBoxProps> = (props) => {
 		errorMessage,
 		minLength = 1,
 		maxResults = 8,
+		showSelectedTag = false,
 		onSelect,
 		className,
 		...rest
@@ -56,6 +60,8 @@ export const ComboBox: React.FC<ComboBoxProps> = (props) => {
 	const [value, setValue] = useState(defaultValue);
 	const [isOpen, setIsOpen] = useState(false);
 	const [activeIndex, setActiveIndex] = useState(-1);
+	const [selected, setSelected] = useState("");
+	const [announcement, setAnnouncement] = useState("");
 
 	const query = value.trim().toLowerCase();
 	const canSearch = query.length >= minLength;
@@ -73,13 +79,27 @@ export const ComboBox: React.FC<ComboBoxProps> = (props) => {
 			results.length === 0
 				? "No results found"
 				: `${results.length} ${results.length === 1 ? "result" : "results"} available. Use the up and down arrow keys to review and enter to select.`;
+	} else {
+		status = announcement;
 	}
 
 	const choose = (option: string) => {
-		setValue(option);
+		if (showSelectedTag) {
+			setSelected(option);
+			setValue("");
+			setAnnouncement(`${option} selected`);
+		} else {
+			setValue(option);
+		}
 		setIsOpen(false);
 		setActiveIndex(-1);
 		onSelect?.(option);
+		inputRef.current?.focus();
+	};
+
+	const removeSelected = () => {
+		setAnnouncement(`${selected} removed`);
+		setSelected("");
 		inputRef.current?.focus();
 	};
 
@@ -128,6 +148,7 @@ export const ComboBox: React.FC<ComboBoxProps> = (props) => {
 				}
 			}}
 		>
+			<div className={styles["combo-box__field"]}>
 			<Input
 				label={label}
 				name={name}
@@ -147,6 +168,7 @@ export const ComboBox: React.FC<ComboBoxProps> = (props) => {
 				aria-describedby={statusId}
 				onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
 					setValue(e.target.value);
+					setAnnouncement("");
 					setIsOpen(true);
 					setActiveIndex(-1);
 				}}
@@ -206,6 +228,22 @@ export const ComboBox: React.FC<ComboBoxProps> = (props) => {
 			>
 				{status}
 			</p>
+			</div>
+
+			{showSelectedTag && selected && (
+				<div className={styles["combo-box__selected"]}>
+					<Tag
+						outline
+						remove={
+							<button type="button" onClick={removeSelected}>
+								Remove {selected}
+							</button>
+						}
+					>
+						{selected}
+					</Tag>
+				</div>
+			)}
 		</div>
 	);
 };

@@ -9,7 +9,14 @@
   @include typography.font-size(0);
   color: colours.$text;
   margin-bottom: utils.rem(spacing.$medium);
-  position: relative;
+
+  &__field {
+    position: relative;
+  }
+
+  &__selected {
+    margin-top: utils.rem(spacing.$small);
+  }
 
   &__list {
     background: colours.$fill-white-background;

@@ -1,0 +1,12 @@
+{
+	"extends": "./prototype/tsconfig.json",
+	"include": [
+		"prototype/next-env.d.ts",
+		"prototype/global.d.ts",
+		"prototype/**/*.ts",
+		"prototype/**/*.tsx",
+		"sketches/**/*.ts",
+		"sketches/**/*.tsx"
+	],
+	"exclude": ["node_modules", "prototype/.next", "sketches/*/handover"]
+}

@@ -27,6 +27,15 @@ export default function Demo() {
 				options={topics}
 			/>
 
+			<h2>Chosen item shown as a tag</h2>
+			<ComboBox
+				label="Health topic"
+				name="topic-tag"
+				hint="Choose a topic from the list. It appears below as a tag you can remove"
+				options={topics}
+				showSelectedTag
+			/>
+
 			<h2>With a starting value</h2>
 			<ComboBox
 				label="Condition you are interested in"
