@@ -8,8 +8,9 @@
 	// The container's Linux node_modules stays in a volume and never replaces the host's
 	"mounts": [
 		"source=nice-ai-design-node-modules,target=/workspaces/ai-design/node_modules,type=volume",
-		// CodeArtifact login for @nice-digital packages, read-only from the machine running the container.
-		"source=${localEnv:HOME}/.npmrc,target=/home/node/.npmrc,type=bind,readonly"
+		// CodeArtifact login, read-only from the Windows user folder (the team is on Windows;
+		// Windows sets USERPROFILE, not HOME)
+		"source=${localEnv:USERPROFILE}/.npmrc,target=/home/node/.npmrc,type=bind,readonly"
 	],
 	"forwardPorts": [3000],
 	"postCreateCommand": "bash .devcontainer/setup.sh",

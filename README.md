@@ -90,19 +90,12 @@ Optional: `npm run sources -- sync` fetches read-only copies of the other NICE p
 
 A dev container runs the workspace, the preview and the Kiro agent inside a Docker container, so the agent can change this project folder but nothing else on your machine. Use it if you want that protection. It is set up in `.devcontainer/`. Kiro supports this natively from version 1.5 (see Kiro's [Dev Containers guide](https://kiro.dev/docs/ide/remote-development/dev-containers/)); no extension is needed.
 
-Needs: Kiro 1.5 or later, Docker Desktop running, and a CodeArtifact login in `~/.npmrc` (step 1 of "Setting up").
+Needs: Windows, Kiro 1.5 or later, Docker Desktop running, and a CodeArtifact login in `.npmrc` in your Windows user folder (step 1 of "Setting up"). The container finds it through `USERPROFILE`, so it does not work on macOS or Linux as it stands.
 
-1. **Once per Windows machine**, give Kiro a `HOME` variable so the container can find your `.npmrc`. In PowerShell:
-
-   ```powershell
-   [Environment]::SetEnvironmentVariable("HOME", $env:USERPROFILE, "User")
-   ```
-
-   Then quit and restart Kiro so it picks this up. Not needed on macOS or Linux.
-2. Open this folder in Kiro, run "Dev Containers: Reopen in Container" from the command palette, and approve workspace trust.
-3. Wait for the first build. It takes several minutes: it builds the image, installs the dependencies and Chromium for the checks, and fetches the NICE source projects. "Dev Containers: Show Container Log" shows progress.
-4. In the container's terminal run `uname -s` (it should say `Linux`) and `id` (it should say `node`), then `npm run check`, which should end with "All checks passed".
-5. Sign in to Kiro and connect Figma again: a container window has its own sign-in and chat history. Then carry on as in "Setting up" from step 3. The preview is forwarded, so http://localhost:3000 works in your own browser.
+1. Open this folder in Kiro, run "Dev Containers: Reopen in Container" from the command palette, and approve workspace trust.
+2. Wait for the first build. It takes several minutes: it builds the image, installs the dependencies and Chromium for the checks, and fetches the NICE source projects. "Dev Containers: Show Container Log" shows progress.
+3. In the container's terminal run `uname -s` (it should say `Linux`) and `id` (it should say `node`), then `npm run check`, which should end with "All checks passed".
+4. Sign in to Kiro and connect Figma again: a container window has its own sign-in and chat history. Then carry on as in "Setting up" from step 3. The preview is forwarded, so http://localhost:3000 works in your own browser.
 
 What is and is not isolated:
 
