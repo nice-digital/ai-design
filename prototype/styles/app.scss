@@ -1,5 +1,4 @@
 // The workspace's own chrome. Designs and sketches never edit this file.
-//
 // Look: a studio logbook. Deep NICE blue masthead, cream paper, hairline rules,
 // serif headings, small tracked labels. Everything comes from nds-core tokens.
 @use 'sass:color';
@@ -86,7 +85,8 @@ $ws-max: 72rem;
 
   h1,
   h2,
-  h3 {
+  h3,
+  h4 {
     margin: 0;
   }
 }
@@ -206,7 +206,7 @@ $ws-max: 72rem;
     color: colours.$btn-cta-text;
   }
 
-  &:focus {
+  &:focus-visible {
     @include focus.inverse-focus-style;
   }
 
@@ -220,12 +220,17 @@ $ws-max: 72rem;
     color: colours.$text-inverse;
     cursor: pointer;
 
+    // Visited links must keep white text on the dark fill
+    &:visited {
+      color: colours.$text-inverse;
+    }
+
     &:hover {
       background: $ws-ink-deep;
       color: colours.$text-inverse;
     }
 
-    &:focus {
+    &:focus-visible {
       @include focus.default-focus-style;
     }
   }
@@ -245,7 +250,7 @@ $ws-max: 72rem;
       background: $ws-ink;
     }
 
-    &:focus {
+    &:focus-visible {
       @include focus.default-focus-style;
     }
   }
@@ -328,28 +333,14 @@ $ws-max: 72rem;
 }
 
 .ws-entry {
-  animation: ws-rise 0.45s ease-out both;
   border-bottom: 1px solid $ws-rule-soft;
   display: grid;
   gap: utils.rem(spacing.$small spacing.$large);
   padding: utils.rem(spacing.$medium 0);
 
-  @for $i from 1 through 8 {
-    &:nth-child(#{$i}) {
-      animation-delay: #{0.05s * $i};
-    }
-  }
-
   @include media-queries.mq($from: md) {
-    grid-template-columns: utils.rem(spacing.$x-large) minmax(0, 1fr) minmax(0, 20rem);
-    padding: utils.rem(spacing.$large 0);
-  }
-
-  &__number {
-    @include typography.font-size(1);
-    color: $ws-accent;
-    font-family: var(--serif-font-family);
-    font-style: italic;
+    grid-template-columns: minmax(0, 1fr) utils.rem(spacing.$xx-large * 4);
+    padding: utils.rem(spacing.$medium 0);
   }
 
   &__title {
@@ -368,7 +359,7 @@ $ws-max: 72rem;
         text-decoration-thickness: 4px;
       }
 
-      &:focus {
+      &:focus-visible {
         @include focus.default-focus-style;
       }
     }
@@ -379,10 +370,24 @@ $ws-max: 72rem;
     max-width: 56ch;
   }
 
+  // Result and stage on one line, wrapping on small screens
+  &__meta {
+    @include typography.font-size(-1);
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    gap: utils.rem(spacing.$xx-small spacing.$medium);
+    margin: utils.rem(spacing.$small 0 0);
+
+    .ws-status {
+      @include typography.font-size(-1);
+    }
+  }
+
   &__decision {
     @include typography.font-size(-1);
     border-left: 3px solid $ws-accent;
-    margin: utils.rem(spacing.$medium 0 0);
+    margin: utils.rem(spacing.$small 0 0);
     max-width: 56ch;
     padding-left: utils.rem(spacing.$small);
   }
@@ -394,9 +399,19 @@ $ws-max: 72rem;
 
   &__side {
     @include typography.font-size(-1);
+    align-items: flex-start;
     display: flex;
     flex-direction: column;
-    gap: utils.rem(spacing.$x-small);
+    gap: utils.rem(spacing.$small);
+
+    @include media-queries.mq($from: md) {
+      align-items: flex-start;
+    }
+  }
+
+  &__open {
+    @include typography.font-size(-1);
+    padding: utils.rem(spacing.$x-small spacing.$medium);
   }
 
   &__fact {
@@ -405,8 +420,187 @@ $ws-max: 72rem;
   }
 
   &__more {
-    align-self: flex-start;
+    display: inline-block;
+    padding: utils.rem(spacing.$xx-small 0);
+  }
+}
+
+// Extra detail folded away so rows stay short
+.ws-more {
+  @include typography.font-size(-1);
+  margin: utils.rem(spacing.$x-small 0 0);
+
+  summary {
+    color: colours.$link;
+    cursor: pointer;
+    display: inline-block;
+    padding: utils.rem(spacing.$xx-small 0);
+    text-decoration: underline;
+
+    &:focus-visible {
+      @include focus.default-focus-style;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: utils.rem(spacing.$x-small);
     margin-top: utils.rem(spacing.$x-small);
+    max-width: 56ch;
+  }
+
+  &__quote {
+    background: $ws-paper-warm;
+    border: 0;
+    margin: 0;
+    padding: utils.rem(spacing.$small spacing.$medium);
+  }
+}
+
+// Tabs between designs, patterns, sketches and candidates
+.ws-tabs {
+  border-bottom: 2px solid $ws-rule;
+  display: flex;
+  flex-wrap: wrap;
+  gap: utils.rem(spacing.$xx-small);
+
+  &__tab {
+    @include typography.font-size(0);
+    align-items: baseline;
+    background: transparent;
+    border: 0;
+    border-bottom: utils.rem(spacing.$x-small) solid transparent;
+    color: colours.$text;
+    cursor: pointer;
+    display: inline-flex;
+    font-family: var(--serif-font-family);
+    font-weight: 600;
+    gap: utils.rem(spacing.$x-small);
+    padding: utils.rem(spacing.$small spacing.$medium);
+
+    &:hover {
+      background: $ws-paper-warm;
+    }
+
+    // Outline only for keyboard users, not after a mouse click
+    &:focus-visible {
+      @include focus.default-focus-style;
+    }
+
+    &[aria-selected='true'] {
+      border-bottom-color: $ws-accent;
+      color: $ws-ink;
+    }
+  }
+
+  &__count {
+    @include typography.font-size(-1);
+    color: $ws-muted;
+    font-family: var(--sans-font-family);
+    font-weight: normal;
+  }
+}
+
+.ws-panel {
+  margin-top: utils.rem(spacing.$medium);
+
+  &:focus-visible {
+    @include focus.default-focus-style;
+  }
+
+  &__intro {
+    @include typography.font-size(-1);
+    color: $ws-muted;
+    margin: 0;
+  }
+}
+
+// Filter by words, or by what needs attention
+.ws-filter {
+  align-items: end;
+  display: grid;
+  gap: utils.rem(spacing.$small spacing.$large);
+  margin-top: utils.rem(spacing.$medium);
+
+  @include media-queries.mq($from: md) {
+    grid-template-columns: minmax(0, 24rem) auto;
+  }
+
+  &__field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: utils.rem(spacing.$x-small);
+  }
+
+  input[type='search'] {
+    @include typography.font-size(0);
+    background: colours.$fill-white-background;
+    border: 2px solid $ws-rule;
+    padding: utils.rem(spacing.$small);
+    width: 100%;
+
+    &:focus-visible {
+      @include focus.default-focus-style;
+    }
+  }
+
+  &__show {
+    border: 0;
+    margin: 0;
+    padding: 0;
+
+    legend {
+      font-weight: 600;
+      margin-bottom: utils.rem(spacing.$x-small);
+      padding: 0;
+    }
+  }
+
+  &__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: utils.rem(spacing.$xx-small spacing.$medium);
+  }
+
+  &__check {
+    align-items: center;
+    display: flex;
+    gap: utils.rem(spacing.$small);
+    min-height: utils.rem(spacing.$large);
+
+    input {
+      flex: none;
+      height: utils.rem(spacing.$medium);
+      margin: 0;
+      width: utils.rem(spacing.$medium);
+    }
+
+    label {
+      cursor: pointer;
+    }
+  }
+
+  &__count {
+    @include typography.font-size(-1);
+    color: $ws-muted;
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+}
+
+.ws-linkbutton {
+  background: none;
+  border: 0;
+  color: colours.$link;
+  cursor: pointer;
+  @include typography.font-size(0);
+  font-family: inherit;
+  padding: utils.rem(spacing.$xx-small);
+  text-decoration: underline;
+
+  &:focus-visible {
+    @include focus.default-focus-style;
   }
 }
 
@@ -422,7 +616,7 @@ $ws-max: 72rem;
     padding: utils.rem(spacing.$xx-small 0);
     text-decoration: underline;
 
-    &:focus {
+    &:focus-visible {
       @include focus.default-focus-style;
     }
   }
@@ -569,7 +763,7 @@ $ws-max: 72rem;
     padding: utils.rem(spacing.$small);
     width: 100%;
 
-    &:focus {
+    &:focus-visible {
       @include focus.default-focus-style;
     }
   }
@@ -583,7 +777,7 @@ $ws-max: 72rem;
     cursor: pointer;
     padding: utils.rem(spacing.$medium 0);
 
-    &:focus {
+    &:focus-visible {
       @include focus.default-focus-style;
     }
   }
@@ -755,7 +949,7 @@ $ws-max: 72rem;
     max-height: 26rem;
     overflow: hidden;
 
-    &:focus {
+    &:focus-visible {
       @include focus.default-focus-style;
     }
   }
@@ -845,8 +1039,101 @@ $ws-max: 72rem;
   .ws-masthead__title,
   .ws-masthead__lead,
   .ws-masthead__actions,
-  .ws-tally,
-  .ws-entry {
+  .ws-tally {
     animation: none;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Loading: a click has registered and the next page is on its way
+// ---------------------------------------------------------------------------
+
+// The cursor changes at once, before the bar appears
+html[data-ws-loading],
+html[data-ws-loading] * {
+  cursor: progress;
+}
+
+@keyframes ws-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(400%);
+  }
+}
+
+@keyframes ws-appear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+// Shown in the browser's top layer as a popover, so it needs no stacking order
+.ws-loading {
+  background: transparent;
+  border: 0;
+  inset: 0 0 auto;
+  margin: 0;
+  max-width: none;
+  overflow: visible;
+  padding: 0;
+  // Clicks pass straight through to the page
+  pointer-events: none;
+  position: fixed;
+  width: 100%;
+
+  &:popover-open {
+    align-items: flex-end;
+    animation: ws-appear 0.2s ease-out both;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__track {
+    background: $ws-ink;
+    display: block;
+    height: utils.rem(spacing.$x-small);
+    overflow: hidden;
+    width: 100%;
+  }
+
+  &__sweep {
+    animation: ws-sweep 1.2s ease-in-out infinite;
+    background: global.$nice-teal-tint-2;
+    display: block;
+    height: 100%;
+    width: 25%;
+  }
+
+  // Light teal with blue text (5.25:1) stands out on the blue banner and the cream page
+  &__label {
+    @include typography.font-size(-1);
+    background: global.$nice-teal-tint-2;
+    border: 1px solid $ws-ink;
+    border-top: 0;
+    color: $ws-ink;
+    font-family: var(--sans-font-family);
+    font-weight: 600;
+    margin-right: utils.rem(spacing.$medium);
+    max-width: 30ch;
+    padding: utils.rem(spacing.$xx-small spacing.$small spacing.$x-small);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  // A still, full bar: the label says what is happening
+  .ws-loading:popover-open,
+  .ws-loading__sweep {
+    animation: none;
+  }
+
+  .ws-loading__sweep {
+    width: 100%;
   }
 }

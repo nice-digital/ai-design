@@ -8,11 +8,27 @@ const labels: Record<CheckStatus["state"], string> = {
 	unchecked: "Not checked yet"
 };
 
+/** Shorter wording for lists, where the full wording wraps and crowds the title */
+const shortLabels: Record<CheckStatus["state"], string> = {
+	passed: "Passes all checks",
+	partly: "Passes the rules",
+	failed: "Needs work",
+	stale: "Changed since checked",
+	unchecked: "Not checked yet"
+};
+
 /** The check result for a sketch or design, as a mark and plain words */
-export const StatusMark = ({ status }: { status: CheckStatus }) => (
+export const StatusMark = ({
+	status,
+	compact = false
+}: {
+	status: CheckStatus;
+	/** Use the short wording, for lists */
+	compact?: boolean;
+}) => (
 	<span className={`ws-status ws-status--${status.state}`}>
 		<span className="ws-status__mark" aria-hidden="true" />
-		{labels[status.state]}
+		{compact ? shortLabels[status.state] : labels[status.state]}
 		{status.state === "failed" && status.problems.length > 0 && (
 			<span className="ws-status__count">
 				{" "}

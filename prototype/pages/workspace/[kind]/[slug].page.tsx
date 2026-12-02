@@ -359,7 +359,7 @@ export default function ItemPage({ item, confirmDelete, deleteFailed, deleteReas
 								If it had been saved, Kiro can bring it back (“restore the {item.title} {what}”).
 								If not, it is gone for good.
 							</p>
-							<form className="ws-confirm__actions" method="post" action="/api/delete">
+							<form className="ws-confirm__actions" method="post" action="/api/delete" data-loading-message="Deleting">
 								<input type="hidden" name="kind" value={item.kind} />
 								<input type="hidden" name="id" value={item.slug} />
 								<input type="hidden" name="confirm" value="yes" />

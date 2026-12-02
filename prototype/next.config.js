@@ -28,5 +28,18 @@ module.exports = {
 	},
 	// The gates (npm run check) do linting and type checking
 	pageExtensions: ["page.tsx", "api.ts"],
-	eslint: { ignoreDuringBuilds: true }
+	eslint: { ignoreDuringBuilds: true },
+	// The workspace is often on a mounted drive, where the preview never hears about
+	// saved files: styles go stale and pages get stuck reloading. Check for changes
+	// every second instead, skipping folders nobody edits so it stays light.
+	webpack: (config, { dev }) => {
+		if (dev)
+			config.watchOptions = {
+				...config.watchOptions,
+				poll: 1000,
+				aggregateTimeout: 300,
+				ignored: ["**/node_modules/**", "**/.git/**", "**/.next/**", "**/.preview/**", "**/.sources/**"]
+			};
+		return config;
+	}
 };

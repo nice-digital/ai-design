@@ -127,7 +127,7 @@ export default function SketchbookPage({ book, sketches, saved, error, confirmDe
 						</p>
 					)}
 
-					<form className="ws-form" method="post" action="/api/sketchbook">
+					<form className="ws-form" method="post" action="/api/sketchbook" data-loading-message="Saving">
 						<input type="hidden" name="id" value={book.id} />
 						<div className="ws-form__field">
 							<label htmlFor="sketchbook-name">Name</label>
@@ -197,7 +197,7 @@ export default function SketchbookPage({ book, sketches, saved, error, confirmDe
 									sketchbook will come back the next time one is brought in.
 								</p>
 							)}
-							<form className="ws-confirm__actions" method="post" action="/api/delete">
+							<form className="ws-confirm__actions" method="post" action="/api/delete" data-loading-message="Deleting">
 								<input type="hidden" name="kind" value="sketchbook" />
 								<input type="hidden" name="id" value={book.id} />
 								<input type="hidden" name="confirm" value="yes" />

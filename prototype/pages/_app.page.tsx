@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Inter, Lora } from "next/font/google";
 import { Container } from "@nice-digital/nds-container";
 
+import { LoadingBar } from "../components/LoadingBar";
+
 import "@nice-digital/design-system/scss/base.scss";
 import "../styles/app.scss";
 
@@ -19,6 +21,7 @@ export default function App({ Component, pageProps, router }: AppProps) {
 	if (isWorkspacePage)
 		return (
 			<div className={`${fonts} ws`}>
+				<LoadingBar />
 				<main>
 					<Component {...pageProps} />
 				</main>
@@ -36,6 +39,7 @@ export default function App({ Component, pageProps, router }: AppProps) {
 
 	return (
 		<div className={fonts}>
+			<LoadingBar />
 			<nav className="ws-bar" aria-label="Workspace">
 				<Link href="/">Design workspace</Link>
 				{about && <Link href={about}>Checks, screens and decisions</Link>}
