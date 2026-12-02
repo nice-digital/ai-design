@@ -18,6 +18,7 @@ All within `AGENTS.md`.
 | Pattern for reuse | `npm run new:pattern` (`patterns.md`) |
 | Sketchbooks: group, create, rename | `npm run sketchbook -- create "Name"`, `add <id> <sketch>...`, `rename <id> "New"`. One sketchbook per sketch. Designers can rename on its workspace page |
 | Variant of an NDS component | A gap. Sketch a separate component that wraps or sits beside it; never restyle the original |
+| Complete redesign of an NDS component | A new sketch from scratch under a distinct name; log it as a redesign (`talking-to-designers.md`, "Redesign override") |
 | CMS (Storyblok) block: promo, spotlight, testimonial, card grid, callout | Sketch the block, then a design with short, long and missing content |
 | Phase or status messages (banners, consultation open/closed, updated/withdrawn) | Design. `PhaseBanner`, `Tag`, `Alert`, `Panel`, per catalogue guidance |
 | Navigation (in-page, A to Z, previous/next, tabs, section menus) | `InPageNav`, `HorizontalNav`, `StackedNav`, `Tabs`, `AZList`, `Alphabet`, `PrevNext`, `SimplePagination`. Header and footer are out of scope |

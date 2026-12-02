@@ -21,7 +21,7 @@ Work moves left to right. This workspace never releases into NDS: it makes a pac
 3. **Design from the catalogue.** `catalogue/index.md` (components), `catalogue/components/<name>.md` (guidance, props), `catalogue/tokens.md`, `catalogue/icons.md`. Not in the catalogue means it does not exist.
 4. **Never invent inside a design.** A missing part is a "gap": use the closest NDS component, or sketch it first. No one-off UI in a design folder.
 5. **No raw values.** No hex, rgb or named colours; no px, rem or em spacing; no `font-size`; no inline `style`. Use `colours.$...`, `utils.rem(spacing.$...)`, `@include typography.font-size(n)` and other nds-core helpers.
-6. **Do not restyle NDS components.** No overriding their classes, importing their SCSS or wrapping them to change their look. A shortfall is a gap.
+6. **Do not restyle NDS components.** No overriding their classes, importing their SCSS or wrapping them to change their look. A shortfall is a gap. A redesign the designer asks for is a new sketch, not a restyle (`talking-to-designers.md`).
 7. **Use components as documented**, including "when to use" and "when not to use".
 8. **WCAG 2.2 AA is the floor** for sketches and designs. Refuse what would fail it, citing the criterion, and offer what passes (`accessibility.md`).
 9. **Government patterns for behaviour.** Forms, flows, errors, confirmations and wording follow `guidance/govuk-patterns.md`: GOV.UK pattern, built from NDS. Never import or imitate GOV.UK's components or look.

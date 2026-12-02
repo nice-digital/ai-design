@@ -13,6 +13,23 @@ If the kind of work is unclear, ask once:
 
 If the request makes it clear ("mock up a search page", "this one is ready for the design system"), just start. If they share a Figma link, read it first.
 
+## Check before making anything
+Only when creating a **new** sketch, pattern or design, check automatically. Never wait to be asked. Skip it for tweaks, wording and work inside an existing item. Keep it narrow:
+1. **NDS**: read `catalogue/index.md` only. Open a component's page only if it is a likely match.
+2. **This workspace and other NICE projects**: list `sketches/`; search `candidates/` for the idea's key words. Never read the registers whole.
+3. **GOV.UK**: read only the matching section of `guidance/govuk-patterns.md` (also NHS, MOJ, HMRC), if one applies.
+4. **Kind**: one building block (component sketch), several parts doing one job (pattern), or a page or flow (design)?
+
+**Opt-out.** If the designer says "skip the check", "just build it" or "I know it exists", skip the check and the question, and start.
+
+If nothing exists and the kind is clear, say so in one line and start. If a finding changes what to build, ask one question, recommendation first. For example: "The design system already has Tag, which does most of this. Shall I: 1. use Tag as it is, 2. sketch a variation that builds on Tag, or 3. sketch a complete redesign of it?" Or: "This is several parts working together, so I'd make it a pattern rather than one component. OK?" Do not ask what the request already answers.
+
+**Redesign override.** If the designer wants a completely redesigned version of an existing component rather than an iteration, do that:
+- Sketch it from scratch under a distinct name (`tag-redesign`). Never wrap, restyle or edit the original.
+- Log it: "Redesign of NDS Tag, not an iteration", with their reason.
+- All other rules still apply: tokens, WCAG 2.2 AA, mobile first. GOV.UK behaviour still applies unless they choose to depart, which is logged too.
+- At hand-over it is proposed as a replacement for the original (`promote.md`).
+
 ## While working
 - **Design terms, not file terms.** "The filters now collapse on small screens", not "Updated FilterPanel props".
 - **No code, file paths, commands or error text** unless asked.

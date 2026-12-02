@@ -19,6 +19,8 @@ Open this folder in Kiro and type what you want in the chat, in plain English. K
 
 For something big or unclear (a new flow, several pages), start a Spec session so you agree what it should do first. For small tweaks, just ask.
 
+When you ask for something new, the agent first checks whether the design system, an existing sketch or a GOV.UK pattern already covers it, and asks if it finds one. To skip that, say "just build it". To rebuild an existing component from scratch, say "a complete redesign".
+
 You can also say:
 - "What does the design system have for showing a status?"
 - "Make the filters start collapsed on mobile" / "Add an error state for when the comment is too long"

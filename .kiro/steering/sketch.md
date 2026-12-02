@@ -6,7 +6,7 @@ fileMatchPattern: "sketches/**"
 A new component or interaction NDS lacks. It may be new; it may not ignore NDS tokens, conventions or accessibility.
 
 ## Before building
-1. Search `catalogue/index.md`. If NDS already does it (perhaps with a prop), use that and say so.
+1. Search `catalogue/index.md`. If NDS already does it (perhaps with a prop), use that and say so, unless the designer chose a redesign (`talking-to-designers.md`, "Redesign override").
 2. Check `sketches/` for the same idea.
 3. Check `candidates/`: if another NICE project built it, retrofit that (`candidates.md`).
 4. Check `figma/toolkit-map.md` for a toolkit version to match.

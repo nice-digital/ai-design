@@ -9,7 +9,7 @@ Never touch the `nice-design-system` repository. Produce `sketches/<name>/handov
 
 ### 1. Ready?
 - `"status": "ready"` and passes `npm run check -- name`.
-- Meets the criteria: unique, useful, usable, impactful, versatile (more than one place), consistent, feasible, accessible. If one clearly fails, say which and stop.
+- Meets the criteria: unique, useful, usable, impactful, versatile (more than one place), consistent, feasible, accessible. If one clearly fails, say which and stop. A logged redesign is not unique by definition: hand it over as a proposed replacement for the original, and say in `HANDOVER.md` what it changes and why.
 - Used in a design, or the designer can say where it will be.
 
 ### 2. Generate
