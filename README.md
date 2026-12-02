@@ -106,12 +106,20 @@ In this mode the project folder on your machine is mounted into the container, s
 
 Clone the repository on a Linux machine instead: a WSL2 distribution with Windows drive mounting turned off, a virtual machine, or a server. Connect to it from Kiro with Remote SSH ([guide](https://kiro.dev/docs/ide/remote-development/ssh/)), open the folder there, make sure Docker runs on that machine, and run "Dev Containers: Reopen in Container". The container is built on that machine and none of your own files are reachable.
 
+With WSL2:
+
+1. Clone into the Linux home (for example `~/projects/ai-design`), not under `/mnt/c`. A repository on the Windows drive is slow from WSL, and WSL warns about it. Clone over HTTPS; WSL has none of your Windows git sign-in, so if the repository is private use a fine-grained token limited to this repository.
+2. In Docker Desktop, turn on Settings > Resources > WSL integration for the distribution, and check `docker ps` works in WSL.
+3. Kiro has no direct WSL connection, so run an SSH server in WSL on port 2222 (Windows may already use 22): install `openssh-server`, set `Port 2222` in `/etc/ssh/sshd_config`, run `sudo service ssh start`, and add your Windows public key to `~/.ssh/authorized_keys` in WSL.
+4. In Kiro, "Kiro: Connect to Host…" with `ssh -p 2222 <wsl-user>@localhost`, open the folder, then "Dev Containers: Reopen in Container".
+5. Once everything works, cut WSL off from the Windows drive: add `[automount]` and `enabled = false` to `/etc/wsl.conf`, then run `wsl --shutdown` from PowerShell.
+
 What is and is not isolated:
 
 - The container has no access to your home folder, SSH keys, other projects or the Docker socket, and no `sudo`. Only the project folder is shared.
 - The other NICE projects are read from GitHub into `.sources/` inside the project, the same as on any machine. The container rewrites `git@github.com:` addresses to HTTPS, so no SSH key is needed; all three projects are public.
 - The agent can still reach the internet, and can push to the repository if you sign in to git inside the container. To stop pushing, do not sign in there.
-- If `npm ci` cannot find `@nice-digital` packages, the container needs the NICE package registry access described in step 1 of "Setting up". Give it a read-only registry token only.
+- `@nice-digital` packages come from NICE's CodeArtifact registry. The container reads `~/.npmrc` from the machine it runs on (in WSL, the one in WSL, not Windows), read-only. Log in there before opening the container (the platform team's CodeArtifact login command, or copy your Windows `.npmrc` across). The file must exist, or the container will not start. Tokens expire within 12 hours: if a rebuild fails on install, log in again. The agent can read this token while the container runs, so use a read-only registry role. Never commit a `.npmrc` with a token in it.
 - A container shares the kernel of the machine it runs on, so it is a strong guard against accidents but not a hard security boundary.
 - Only open dev container configurations you trust: they can run commands and mount files.
 
