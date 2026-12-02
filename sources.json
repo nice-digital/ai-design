@@ -38,6 +38,9 @@
 		{ "name": "MOJ design patterns", "url": "https://design-patterns.service.justice.gov.uk/", "use": "Patterns for professional and case-working tools" },
 		{ "name": "HMRC design patterns", "url": "https://design.tax.service.gov.uk/", "use": "Patterns for complex transactions" },
 		{ "name": "WCAG 2.2", "url": "https://www.w3.org/TR/WCAG22/", "use": "The accessibility standard, and https://www.w3.org/WAI/WCAG22/Understanding/ for what each criterion means" },
-		{ "name": "NICE Design System docs", "url": "https://design-system.nice.org.uk/", "use": "Published guidance for the design system" }
+		{ "name": "NICE Design System docs", "url": "https://design-system.nice.org.uk/", "use": "Published guidance for the design system" },
+		{ "name": "Kiro documentation", "url": "https://kiro.dev/docs/", "use": "How Kiro itself works (steering, hooks, MCP, dev containers, remote development) when setting up or maintaining the workspace. Not a source for design or content" },
+		{ "name": "Figma Help Center", "url": "https://help.figma.com/", "use": "How Figma features work (Dev Mode, libraries, variables, the desktop app, plans and seats) when connecting or using Figma. Not a source for design or content" },
+		{ "name": "Figma developer docs", "url": "https://developers.figma.com/", "use": "The Figma MCP server, Code Connect and the Figma API: setup, tools and limits. Not a source for design or content" }
 	]
 }
