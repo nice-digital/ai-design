@@ -97,6 +97,12 @@ export interface Problem {
  */
 export const widths = [320, 400, 600, 900, 1200];
 
+/**
+ * Widths a screenshot is saved at: the smallest and largest. Layout is still
+ * checked at every width above; fewer images keeps reviewing them cheap.
+ */
+export const screenshotWidths = [320, 1200];
+
 // ---------------------------------------------------------------------------
 // Sketchbooks: named groups of related sketches
 // ---------------------------------------------------------------------------

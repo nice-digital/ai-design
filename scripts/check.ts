@@ -18,7 +18,7 @@ import {
 	getTargets,
 	previewDir,
 	root,
-	widths,
+	screenshotWidths,
 	type Problem,
 	type Target
 } from "./targets";
@@ -404,7 +404,7 @@ const report = {
 		passed: !problems.some((p) => p.target === target.slug),
 		notYetInDesignSystem: experimental(target),
 		screenshots: browserRan
-			? widths.map((w) => `.preview/screenshots/${target.kind}-${target.slug}-${w}.png`)
+			? screenshotWidths.map((w) => `.preview/screenshots/${target.kind}-${target.slug}-${w}.png`)
 			: []
 	})),
 	problems,

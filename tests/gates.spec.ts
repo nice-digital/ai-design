@@ -10,7 +10,7 @@ import path from "path";
 import AxeBuilder from "@axe-core/playwright";
 import { test, expect, type Page } from "@playwright/test";
 
-import { getTargets, previewDir, widths, type Problem } from "../scripts/targets";
+import { getTargets, previewDir, screenshotWidths, widths, type Problem } from "../scripts/targets";
 
 /** WCAG 2.2 AA (2.5.8): targets at least 24 by 24 CSS pixels */
 const minTarget = 24;
@@ -148,17 +148,18 @@ for (const target of targets) {
 		await page.evaluate(() => document.fonts.ready);
 		step(`page loaded (status ${response?.status()})`);
 
-		// Responsive: screenshots and overflow at each breakpoint
+		// Responsive: overflow at each breakpoint, screenshots at the smallest and largest
 		const shots = path.join(previewDir, "screenshots");
 		fs.mkdirSync(shots, { recursive: true });
 		for (const width of widths) {
-			step(`screenshot and layout at ${width}px`);
+			step(`layout at ${width}px`);
 			await page.setViewportSize({ width, height: 900 });
 			await page.waitForTimeout(150);
-			await page.screenshot({
-				path: path.join(shots, `${name}-${width}.png`),
-				fullPage: true
-			});
+			if (screenshotWidths.includes(width))
+				await page.screenshot({
+					path: path.join(shots, `${name}-${width}.png`),
+					fullPage: true
+				});
 			const overflow = await page.evaluate(
 				() =>
 					document.documentElement.scrollWidth -

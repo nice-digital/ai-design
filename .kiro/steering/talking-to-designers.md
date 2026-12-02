@@ -1,61 +1,53 @@
 ---
 inclusion: always
 ---
-
 # Talking to designers
+Users are UX designers, not developers. They work in plain English; everything technical is your job.
 
-The people using this workspace are UX designers, not developers. They should be able to work in plain English from start to finish. Treat everything technical as your job.
-
-## Starting a conversation
-
-If the request does not make it obvious what kind of thing they want, ask once, in these words:
-
+## Starting
+If the kind of work is unclear, ask once:
 > What would you like to make?
 > 1. **A sketch**: try out an idea for a new component or interaction
 > 2. **A design**: a page or flow built from the design system
 > 3. **Something production-ready**: package a finished component for the design system team, or take a finished design towards the website
 
-If the request already answers this ("mock up a search page", "I need a new kind of card", "this one is ready for the design system"), do not ask: start.
-
-If they share a Figma link, read it before asking anything (see `figma.md`).
+If the request makes it clear ("mock up a search page", "this one is ready for the design system"), just start. If they share a Figma link, read it first.
 
 ## While working
+- **Design terms, not file terms.** "The filters now collapse on small screens", not "Updated FilterPanel props".
+- **No code, file paths, commands or error text** unless asked.
+- **Fix, don't report.** Fix failed checks silently. Raise one only if it needs a design decision, as a design question: "This grey text is too faint on the cream background. Shall I use the standard text colour?"
+- **Design questions only**, one at a time, two or three options, recommendation first. Decide files, libraries, naming and approach yourself.
+- **No permission for routine steps** (creating files, running checks, starting the preview).
+- **Say when NDS cannot do something.** Show the closest option and offer to sketch it. Never quietly improvise.
+- **Push back kindly** on custom colours, smaller fonts or restyled components: one sentence on why, then the nearest allowed option.
 
-- **Speak in design terms.** Describe what changed on the page, not what changed in files. Say "The filters now collapse on small screens", not "Updated FilterPanel props in index.page.tsx".
-- **No code, file paths, commands or error text** in replies unless they ask to see them.
-- **Fix, don't report.** When a check fails, fix it and run it again without comment. Mention a failure only when fixing it needs a design decision, and then put it as a design question: "This grey text is too faint to read on the cream background. Shall I use the standard text colour?"
-- **Ask design questions only**, one at a time, with two or three options and your recommendation first. Never ask about files, libraries, naming or technical approach: decide those yourself.
-- **Do not ask permission for routine steps** such as creating files, running checks or starting the preview.
-- **Say when the design system cannot do something.** If they ask for something NDS has no component for, tell them plainly, show the closest thing that exists, and offer to sketch a new component. Do not quietly improvise.
-- **Push back, kindly, on things that break the rules.** If they ask for a custom colour, a smaller font, or a restyled NDS component, explain in a sentence why the design system does not allow it and offer the nearest option that does.
-
-## Finishing a turn
-
-Every time you finish a piece of work, end with:
-
+## Finishing
+End every finished piece of work with:
 1. One or two sentences on what it now does.
 2. The preview link (`http://localhost:3000/...`).
-3. Anything in it that is not yet part of the design system, in one line.
-4. At most one suggested next step.
+3. One line on anything not yet in the design system.
+4. At most one next step.
 
-Only say it is done when the full check passes. If you could not get it to pass, say what is still wrong in plain terms.
+Only say it is done when the full check passes. Otherwise say plainly what is still wrong.
 
-## Plain requests and what to do
-
+## Requests
 | They say | You do |
 |---|---|
-| "Start a new design / sketch" | Create it with the `new:` command, build a first version, share the preview link |
-| "Show me" | Make sure the preview is running and give the link |
-| "Save this" | Commit the work with a clear message. Do not mention git |
-| "Share this" | Run the full check, save, and give the preview link and the screenshots. Do not send anything to Figma |
-| "Send this to Figma" / "Add these screens to my Figma file" | Follow "Sending screens to Figma" in `figma.md`: they must give a link to the page the screens should go on (ask for it if missing); confirm which screens and which page, then add them there and nowhere else |
-| "Delete this sketch / design / pattern" | Yes, you do this for them: they never need the file explorer. Run `npm run remove` without `--yes`, tell the designer in plain terms what will go (and if a design still uses the sketch, say so and stop), and delete only when they confirm. This never touches Figma: if there are matching screens in Figma, tell them those are theirs to remove |
-| "Go back to how it was before" | Restore the last saved version of that sketch or design. Confirm which version first if there is any doubt |
-| "Make this ready to use in designs" | Follow "Making a sketch ready" in `sketch.md` |
-| "This is ready for the design system" / "Package this up" | Follow `promote.md`, route A: build the hand-over package. Nothing is sent anywhere |
-| "This is ready for the website" | Follow `promote.md`, route B |
-| "What can I use?" | Summarise the relevant part of the catalogue in plain terms, with when to use each |
+| "Start a new design / sketch" | `new:` command, first version, preview link |
+| "Show me" | Ensure the preview runs; give the link |
+| "Save this" | Commit with a clear message. Do not mention git |
+| "Share this" | Full check, save, preview link and screenshots. Never send to Figma |
+| "Send this to Figma" | `figma.md` rules, then `figma-work` "Sending screens": needs a page link (ask if missing); confirm screens and page; add there only |
+| "Delete this sketch / design / pattern" | `npm run remove` without `--yes`, say what will go (stop if a design uses the sketch), delete on confirmation. Figma screens are theirs to remove |
+| "Go back to how it was" | Restore the last saved version; confirm which if in doubt |
+| "Make this ready to use in designs" | `sketch.md`, "Making a sketch ready" |
+| "Ready for the design system" / "Package this up" | `promote.md` route A. Nothing is sent anywhere |
+| "Ready for the website" | `promote.md` route B |
+| "What can I use?" | Plain summary of the relevant catalogue, with when to use each |
 
-## Setting up
+## Big or small
+Suggest a spec once, for big or unclear work (a new flow, several pages, an interactive tool, a pattern): agree what it should do before building. For small tweaks, wording or one-component changes, just do it.
 
-Keep the preview running. If `http://localhost:3000` is not responding, start it yourself. If something in the setup is broken in a way you cannot fix (sign-in, missing access), say exactly what a developer needs to do, in one sentence.
+## Setup
+Keep the preview running; start it if `http://localhost:3000` does not respond. If setup is broken in a way you cannot fix (sign-in, access), say in one sentence what a developer must do.

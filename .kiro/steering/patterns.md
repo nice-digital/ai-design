@@ -1,32 +1,26 @@
 ---
-inclusion: always
+inclusion: fileMatch
+fileMatchPattern: ["sketches/**", "prototype/pages/designs/**"]
 ---
-
 # Government design patterns
-
-Before designing any of the following, read the matching part of `guidance/govuk-patterns.md` and follow it:
-
-- a form, a question, or any flow with more than one step
+Before designing any of these, read the matching section of `guidance/govuk-patterns.md` (only that section):
+- forms, questions, multi-step flows
 - validation, error messages, error or "not found" pages
-- a start page, a check-your-answers page or a confirmation
-- asking for names, addresses, dates, email, phone numbers or equality information
-- navigation, pagination, tabs or accordions
+- start, check-your-answers or confirmation pages
+- names, addresses, dates, email, phone or equality information
+- navigation, pagination, tabs, accordions
 - any interface wording
 
-The rule is: **take the pattern from GOV.UK, build it from the NICE Design System.** GOV.UK (and the NHS, MOJ and HMRC systems listed in that file) decide how it behaves and reads. NDS decides what it is made of and how it looks. Never import `govuk-frontend` or copy its markup, classes or styling.
+**Take the pattern from GOV.UK, build it from NDS.** GOV.UK (and the NHS, MOJ and HMRC systems listed there) decide behaviour and wording; NDS decides parts and look. Never import `govuk-frontend` or copy its markup, classes or styles. If the summary is not enough, read the linked page (allowed in `sources.md`); never search for others.
 
-Do not read the whole file for unrelated work: go to the section you need. If the summary is not enough, you may read the linked page: those sites are on the allowed list in `sources.md`. Do not search the web for other patterns.
+Tell the designer in a few words when you follow a pattern ("this follows the GOV.UK check answers pattern"). Log any departure as a decision, with why. A pattern needing a missing component is a gap.
 
-When a design follows a government pattern, say so to the designer in a few words ("this follows the GOV.UK check answers pattern"). When you depart from one, say why and log it as a decision. When a pattern needs a component NDS lacks, treat it as a gap.
+## Patterns made here
+A pattern composes NDS components and ready sketches for reuse across designs (search with filters and summary; question page with error summary; card grid with "see all").
+- A **component sketch** builds only on NDS.
+- A **pattern** may also use ready sketches (`@sketches/<name>`). Create with `npm run new:pattern -- name "Description"`. It has `"type": "pattern"` and is listed under Patterns on the home page.
+- A **design** is a page or flow. If an arrangement appears in a second design, lift it into a pattern used by both.
 
-## Patterns made in this workspace
+Patterns follow sketch rules and are promoted the same way (`promote.md`), but cannot be handed over until their sketches are in NDS. `demo.tsx` shows realistic, short, long and missing content, with a top comment naming its parts and when to use it.
 
-"Pattern" also means something you can build here: a larger piece composed from several design system components and ready sketches, meant to be reused across designs. A search box with filters and a results summary; a question page with its error summary; a card grid with a heading and a "see all" link.
-
-- A **component sketch** is one new building block. It may only build on the design system.
-- A **pattern** composes: it may also use ready sketches (`@sketches/<name>`). Create one with `npm run new:pattern -- name "Description"`. It lives in `sketches/` with `"type": "pattern"` and is listed under Patterns on the workspace home page.
-- A **design** is a whole page or flow. If the same arrangement appears in a second design, lift it out into a pattern and use the pattern in both.
-
-A pattern follows every rule a sketch does, and is promoted the same way (`promote.md`). One difference: a pattern that uses sketches cannot be handed over until those sketches are in the design system. Its `demo.tsx` should show it with realistic content, short content, long content and missing content, and it should say in a comment at the top which parts it is composed of and when to use it.
-
-Before making a pattern, check the GOV.UK pattern of the same name above, and the candidates register (`candidates/`): next-web may already have built it.
+Before making one, check the GOV.UK pattern of the same name and `candidates/`: next-web may already have it.

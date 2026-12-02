@@ -1,36 +1,27 @@
 ---
-inclusion: always
+inclusion: fileMatch
+fileMatchPattern: ["sketches/**", "prototype/**"]
 ---
-
-# The skills in this workspace, and their limits
-
-Two skills are installed in `.kiro/skills/`. Use them, but the workspace's own rules always win where they disagree.
+# Installed skills and their limits
+Workspace rules win over the skills in `.kiro/skills/`.
 
 ## vercel-react-best-practices
-
-Use it for how React code is written in sketches, patterns and designs: avoiding needless re-renders, deriving state instead of storing it, keeping effects small, not shipping more than is needed.
-
-It does not all apply here. Ignore its rules about server components, server actions, data fetching and caching, and third-party scripts: this workspace uses the Next.js pages router with example data and no back end. Never add a package because the skill suggests one.
+Use for how React is written: fewer re-renders, derived not stored state, small effects, no excess code. Ignore its server components, server actions, data fetching, caching and third-party script rules (pages router, example data, no back end). Never add a package because it suggests one.
 
 ## frontend-design
-
-Use it for craft: the care it asks for in spacing, alignment, hierarchy, states, motion and the small details that make an interface feel finished.
-
-Its advice on visual identity does **not** apply to sketches, patterns or designs. It encourages distinctive fonts, bold colour, unusual layouts and decorative effects; here, the NICE Design System decides all of that. Specifically, never let it lead you to:
-
-- use a font, colour, spacing value or shadow that is not a design system token
-- restyle or decorate a design system component
+Use for craft: spacing, alignment, hierarchy, every state, motion, finish. Its visual identity advice does **not** apply to sketches, patterns or designs, where NDS decides. Never let it lead you to:
+- use a font, colour, spacing or shadow that is not a token
+- restyle or decorate an NDS component
 - break the grid, overlap elements or use asymmetry for effect
-- add animation beyond what an interaction needs (and always respect reduced motion)
-- do anything that fails WCAG 2.2 AA
+- add animation beyond what the interaction needs (always respect reduced motion)
+- fail WCAG 2.2 AA
 
-Within the design system there is still plenty to get right, and that is where to spend the skill: a clear order of importance on the page, generous and consistent spacing from the tokens, every state designed (empty, loading, error, long content), sensible focus order, and interactions that feel considered.
+Spend it on clear hierarchy, consistent token spacing, every state (empty, loading, error, long content), focus order and considered interactions.
 
-The one place its full freedom applies is the workspace's own pages (`prototype/pages/index.page.tsx`, `prototype/pages/workspace/`, `prototype/styles/app.scss`), which maintainers may ask you to improve. Designers' work is never one of those.
+Its full freedom applies only to the workspace's own pages (`prototype/pages/index.page.tsx`, `prototype/pages/workspace/`, `prototype/styles/app.scss`) when maintainers ask. Never to designers' work.
 
 ## Order of authority
-
 1. WCAG 2.2 AA (`accessibility.md`)
-2. The workspace rules (`AGENTS.md`) and the catalogue
+2. `AGENTS.md` and the catalogue
 3. Government patterns (`patterns.md`)
 4. These skills

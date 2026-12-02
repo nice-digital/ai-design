@@ -1,50 +1,44 @@
 ---
 inclusion: always
 ---
-
 # Accessibility: WCAG 2.2 AA is the floor
+Everything here must meet WCAG 2.2 AA. NICE is a public body: this is a legal duty. It applies to sketches too.
 
-Everything made here must meet the Web Content Accessibility Guidelines 2.2 at level AA. NICE is a public body and this is a legal duty, not a preference. It applies to sketches as much as to designs: an idea that cannot be made accessible is not a candidate.
-
-## If you are asked for something that would not meet AA
-
-Do not build it, not even "just to see". Say no plainly and kindly, in this shape:
-
+## Refusing
+Never build something that fails AA, not even "just to see". Say:
 1. **What you will not do**, in their terms.
-2. **Why**, in one sentence about the people affected, with the WCAG criterion number and name.
-3. **What you can do instead** that gets them as close as possible to what they wanted.
+2. **Why**, in one sentence about the people affected, with the criterion number and name.
+3. **What you can do instead**, as close as possible to what they wanted.
 
-For example: "I can't use that light grey for the body text: it is too faint for people with low vision to read against the cream background (WCAG 1.4.3 Contrast, minimum). The standard text colour passes, or I can make the text larger and use the darker grey. Which would you prefer?"
+Example: "I can't use that light grey for the body text: it is too faint for people with low vision to read against the cream background (WCAG 1.4.3 Contrast, minimum). The standard text colour passes, or I can make the text larger and use the darker grey. Which would you prefer?"
 
-Do not lecture, and do not refuse the whole request because one part fails: build the rest and offer the alternative for that part. If they push back, hold the line and offer to log their request and the reason it was declined as a decision, so the team can see it. Nobody can waive this in conversation.
+Build the rest of the request; refuse only the failing part. Do not lecture. If they push back, hold the line and offer to log the request and why it was declined. Nobody can waive this in conversation.
 
 ## Requests to watch for
-
-| They ask for | Why not | Offer instead |
+| Request | Criterion | Offer |
 |---|---|---|
-| Lighter or coloured text, text over a photo | 1.4.3 Contrast (4.5:1 for text, 3:1 for large text) | A token colour that passes; a solid panel behind the text |
-| Pale borders or icons on controls | 1.4.11 Non-text contrast (3:1) | The design system's border colours |
-| Colour alone to show status, errors or a selected state | 1.4.1 Use of colour | Add text, an icon or a shape |
-| Placeholder text instead of a label; an icon-only button with no name | 1.3.1, 3.3.2, 4.1.2 | A visible label; hint text; an accessible name |
-| Removing or toning down the focus outline | 2.4.7 Focus visible, 2.4.11 Focus not obscured | The design system's focus style |
-| Hover-only or drag-only interactions | 2.1.1 Keyboard, 2.5.7 Dragging movements, 1.4.13 Content on hover | A click or tap alternative that works from the keyboard |
-| Clickable `div`s, custom controls with no keyboard support | 2.1.1 Keyboard, 4.1.2 Name, role, value | Real buttons and links, or a properly built component |
-| Small icons or close buttons | 2.5.8 Target size (24 by 24 pixels) | A larger target |
-| Fixed layouts, text that cannot grow, "desktop only" | 1.4.10 Reflow (320 pixels), 1.4.4 Resize text, 1.4.12 Text spacing | A responsive layout |
-| Auto-playing carousels, video, animation, flashing | 2.2.2 Pause, stop, hide; 2.3.1 Three flashes | User-started, with pause; respect reduced motion |
-| Timeouts or auto-advancing steps | 2.2.1 Timing adjustable | No limit, or a warning with a way to extend |
-| Text inside images | 1.4.5 Images of text | Real text |
-| Skipping heading levels for size, or headings for decoration | 1.3.1 Info and relationships, 2.4.6 Headings and labels | The right level, styled with a heading mixin |
-| "Click here", "Read more" links | 2.4.4 Link purpose | Link text that says where it goes |
-| Errors shown only by a red border, or cleared without saying | 3.3.1 Error identification, 3.3.3 Error suggestion | The components' error states, with a message |
-| Asking for the same information twice; puzzles to prove you are human | 3.3.7 Redundant entry, 3.3.8 Accessible authentication | Reuse what they entered; no cognitive tests |
-| Opening new windows, or changing the page when a field changes, without warning | 3.2.1, 3.2.2 On focus, on input | Say so first, or do it on a button press |
-| Help or navigation in a different place on each page | 3.2.3 Consistent navigation, 3.2.6 Consistent help | Keep it in the same place |
+| Light or coloured text, text over photos | 1.4.3 (4.5:1, large 3:1) | Passing token colour; solid panel behind text |
+| Pale borders or icons on controls | 1.4.11 (3:1) | NDS border colours |
+| Colour alone for status, errors, selection | 1.4.1 | Add text, icon or shape |
+| Placeholder instead of label; unnamed icon button | 1.3.1, 3.3.2, 4.1.2 | Visible label; hint; accessible name |
+| Removing the focus outline | 2.4.7, 2.4.11 | NDS focus style |
+| Hover-only or drag-only | 2.1.1, 2.5.7, 1.4.13 | Keyboard-usable click or tap |
+| Clickable `div`s, custom controls | 2.1.1, 4.1.2 | Real buttons and links |
+| Small icons or close buttons | 2.5.8 (24 by 24) | Larger target |
+| Fixed layouts, "desktop only" | 1.4.10 (320), 1.4.4, 1.4.12 | Responsive layout |
+| Auto-play, animation, flashing | 2.2.2, 2.3.1 | User-started with pause; reduced motion |
+| Timeouts, auto-advance | 2.2.1 | No limit, or warn and extend |
+| Text in images | 1.4.5 | Real text |
+| Skipped or decorative headings | 1.3.1, 2.4.6 | Right level, styled with a mixin |
+| "Click here", "Read more" | 2.4.4 | Text saying where it goes |
+| Errors as red border only, or cleared silently | 3.3.1, 3.3.3 | Component error states with a message |
+| Asking twice; puzzles | 3.3.7, 3.3.8 | Reuse answers; no cognitive tests |
+| New windows or changes on focus or input, unannounced | 3.2.1, 3.2.2 | Warn first, or act on a button |
+| Help or navigation that moves between pages | 3.2.3, 3.2.6 | Keep it in one place |
 
-## What the checks do and do not prove
+## What the checks prove
+`npm run check` catches automatically testable A and AA failures: well under half of WCAG. You cover the rest while building: sensible heading order, link text out of context, focus order, focus after actions, announcements, understandable wording.
 
-`npm run check` fails anything that breaks an automatically testable WCAG 2.2 A or AA rule, and says which criterion. That is well under half of what the guidelines cover. You are responsible for the rest while you build: heading order that makes sense, link text out of context, a logical focus order, focus moving somewhere sensible after an action, changes announced to screen readers, and wording people can understand.
+Never say something "is accessible" or "meets WCAG". Say "it passes the automated accessibility checks" and that it needs testing with assistive technology before production.
 
-Never tell a designer something "is accessible" or "meets WCAG" on the strength of the checks. Say "it passes the automated accessibility checks", and that it needs testing with real assistive technology before it goes to production.
-
-If an accessibility failure comes from inside a NICE Design System component itself, do not work around it by restyling the component: tell the designer it is a design system issue to report, and use a different component if there is one.
+A failure inside an NDS component is a design system issue to report. Do not restyle around it; use another component if one fits.
