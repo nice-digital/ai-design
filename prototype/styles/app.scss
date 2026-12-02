@@ -1054,23 +1054,15 @@ html[data-ws-loading] * {
   cursor: progress;
 }
 
-@keyframes ws-sweep {
-  from {
-    transform: translateX(-100%);
-  }
-
-  to {
-    transform: translateX(400%);
-  }
-}
-
 @keyframes ws-appear {
   from {
     opacity: 0;
+    transform: translateY(calc(-1 * #{utils.rem(spacing.$x-small)}));
   }
 
   to {
     opacity: 1;
+    transform: none;
   }
 }
 
@@ -1090,50 +1082,45 @@ html[data-ws-loading] * {
 
   &:popover-open {
     align-items: flex-end;
-    animation: ws-appear 0.2s ease-out both;
     display: flex;
     flex-direction: column;
   }
 
-  &__track {
-    background: $ws-ink;
+  // Light teal reads on the blue banner (5.25:1); the blue underline keeps it
+  // visible on the cream page. Grows from the left; JavaScript drives the progress.
+  &__fill {
+    background: linear-gradient(90deg, global.$nice-teal-tint-2 70%, global.$white);
+    border-bottom: 1px solid $ws-ink;
     display: block;
     height: utils.rem(spacing.$x-small);
-    overflow: hidden;
+    transform-origin: left center;
     width: 100%;
   }
 
-  &__sweep {
-    animation: ws-sweep 1.2s ease-in-out infinite;
-    background: global.$nice-teal-tint-2;
-    display: block;
-    height: 100%;
-    width: 25%;
-  }
-
-  // Light teal with blue text (5.25:1) stands out on the blue banner and the cream page
+  // Appears only on longer waits
   &__label {
-    @include typography.font-size(-1);
+    @include typography.font-size(-2);
     background: global.$nice-teal-tint-2;
     border: 1px solid $ws-ink;
     border-top: 0;
     color: $ws-ink;
+    display: none;
     font-family: var(--sans-font-family);
     font-weight: 600;
     margin-right: utils.rem(spacing.$medium);
     max-width: 30ch;
-    padding: utils.rem(spacing.$xx-small spacing.$small spacing.$x-small);
+    padding: utils.rem(spacing.$xx-small spacing.$small);
+
+    &--shown {
+      animation: ws-appear 0.25s ease-out both;
+      display: block;
+    }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  // A still, full bar: the label says what is happening
-  .ws-loading:popover-open,
-  .ws-loading__sweep {
+  // A still, full line: the label says what is happening
+  .ws-loading__label--shown {
     animation: none;
-  }
-
-  .ws-loading__sweep {
-    width: 100%;
   }
 }
