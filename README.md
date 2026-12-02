@@ -84,7 +84,38 @@ Once per machine, about 15 minutes. Needs: Kiro, Node.js 22 or later, git, and a
 
 6. **Try it.** In Kiro chat: "What can I make here?", then "Show me the guidance feedback example".
 
-Optional: `npm run sources -- sync` fetches read-only copies of the other NICE projects from git, needed only for refreshing the catalogue's guidance and scanning for candidates. The design system repository is private, so that one needs git access.
+Optional: `npm run sources -- sync` fetches read-only copies of the other NICE projects from git, needed only for refreshing the catalogue's guidance and scanning for candidates. The three projects in `sources.json` are public on GitHub, so no sign-in is needed on a normal machine.
+
+### Running in a dev container (optional)
+
+A dev container runs the workspace, the preview and the Kiro agent inside a Docker container, so the agent cannot reach the rest of your machine. Use it if you want that protection. It is set up in `.devcontainer/`. Kiro supports this natively from version 1.5 (see Kiro's [Dev Containers guide](https://kiro.dev/docs/ide/remote-development/dev-containers/)); no extension is needed.
+
+Needs: Kiro 1.5 or later, and Docker Desktop (or another Docker-compatible engine) running.
+
+**On your own machine**
+
+1. Open this folder in Kiro.
+2. In the command palette run "Dev Containers: Reopen in Container", and approve workspace trust.
+3. Wait for the first build. It takes several minutes: it builds the image, installs the dependencies and Chromium for the checks, and fetches the NICE source projects. "Dev Containers: Show Container Log" shows progress.
+4. In the container's terminal run `uname -s` (it should say `Linux`) and `id` (it should say `node`), then `npm run check`, which should end with "All checks passed".
+5. Sign in to Kiro and connect Figma again: a container window has its own sign-in and chat history. Then carry on as in "Setting up" from step 3. The preview is forwarded, so http://localhost:3000 works in your own browser.
+
+In this mode the project folder on your machine is mounted into the container, so the agent can change files in this folder (as it can outside a container) but nothing else on your machine. On Windows a mounted folder is slower for the preview.
+
+**Stronger: nothing from your machine mounted**
+
+Clone the repository on a Linux machine instead: a WSL2 distribution with Windows drive mounting turned off, a virtual machine, or a server. Connect to it from Kiro with Remote SSH ([guide](https://kiro.dev/docs/ide/remote-development/ssh/)), open the folder there, make sure Docker runs on that machine, and run "Dev Containers: Reopen in Container". The container is built on that machine and none of your own files are reachable.
+
+What is and is not isolated:
+
+- The container has no access to your home folder, SSH keys, other projects or the Docker socket, and no `sudo`. Only the project folder is shared.
+- The other NICE projects are read from GitHub into `.sources/` inside the project, the same as on any machine. The container rewrites `git@github.com:` addresses to HTTPS, so no SSH key is needed; all three projects are public.
+- The agent can still reach the internet, and can push to the repository if you sign in to git inside the container. To stop pushing, do not sign in there.
+- If `npm ci` cannot find `@nice-digital` packages, the container needs the NICE package registry access described in step 1 of "Setting up". Give it a read-only registry token only.
+- A container shares the kernel of the machine it runs on, so it is a strong guard against accidents but not a hard security boundary.
+- Only open dev container configurations you trust: they can run commands and mount files.
+
+After changing `.devcontainer/`, run "Dev Containers: Rebuild Container". Rebuilding stops any agent work in progress and clears the chat history stored in the container; project files are kept.
 
 ### What connecting Figma gives you
 
@@ -151,7 +182,7 @@ A sketchbook is a named group of sketches. `sketches/sketchbooks.json` holds eac
 
 `sources.json` is the complete list of outside sources:
 
-- **Projects** are read from git, not from folders that happen to be on the machine. `npm run sources -- sync` clones each one read-only into `.sources/` (not committed). To make the workspace aware of another project, add an entry with its git address, branch, and where its components live. Private projects need git access on the machine.
+- **Projects** are read from git, not from folders that happen to be on the machine. `npm run sources -- sync` clones each one read-only into `.sources/` (not committed). To make the workspace aware of another project, add an entry with its git address, branch, and where its components live. A private project needs git access on the machine.
 - **`npm run candidates`** scans the projects marked `candidates` for components that are not in the design system and writes a register per project to `candidates/`, shown at `/workspace/candidates`. It suggests how separable each one is from the code alone; the team records its own view with `triage`. A candidate is brought in by retrofitting it as a sketch (`.kiro/steering/candidates.md`), which records where it came from.
 - **Reference sites** are the only web addresses the agent may read.
 

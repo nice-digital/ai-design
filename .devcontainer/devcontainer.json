@@ -1,0 +1,17 @@
+{
+	"name": "nice-ai-design",
+	"build": { "dockerfile": "Dockerfile" },
+	"remoteUser": "node",
+	// Fixed path, so the node_modules folder prepared in the Dockerfile lines up
+	"workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/ai-design,type=bind",
+	"workspaceFolder": "/workspaces/ai-design",
+	// The container's Linux node_modules stays in a volume and never replaces the host's
+	"mounts": ["source=nice-ai-design-node-modules,target=/workspaces/ai-design/node_modules,type=volume"],
+	"forwardPorts": [3000],
+	"postCreateCommand": "bash .devcontainer/setup.sh",
+	"customizations": {
+		"vscode": {
+			"extensions": ["dbaeumer.vscode-eslint", "stylelint.vscode-stylelint"]
+		}
+	}
+}
