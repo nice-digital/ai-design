@@ -109,7 +109,7 @@ What is and is not isolated:
 - Only this project folder is shared with the container. It has no access to the rest of your machine, your SSH keys or the Docker socket, and no `sudo`.
 - `node_modules` is kept inside the container, so its Linux install never replaces the one on your machine. Both can be used side by side.
 - The other NICE projects are read from GitHub into `.sources/`, the same as outside the container. All three are public, so no git sign-in is needed.
-- `@nice-digital` packages come from NICE's CodeArtifact registry, using your `~/.npmrc`, shared read-only. The file must exist, or the container will not start. Tokens expire within 12 hours: if a rebuild fails on install, log in again. The agent can read this token while the container runs, so use a read-only registry role. Never commit a `.npmrc` with a token in it.
+- `@nice-digital` packages come from NICE's CodeArtifact registry, using your `~/.npmrc`, shared read-only. The file must exist, or the container will not start, and it must set `registry` to the CodeArtifact address, or setup stops rather than installing from public npm. Tokens expire within 12 hours: if a rebuild fails on install, log in again. The agent can read this token while the container runs, so use a read-only registry role. Never commit a `.npmrc` with a token in it.
 - The agent can still reach the internet, and can push to the repository if git is signed in inside the container. Check with `git push --dry-run` in the container's terminal.
 - A container shares your machine's kernel, so it is a strong guard against accidents but not a hard security boundary.
 - Only open dev container configurations you trust: they can run commands and mount files.
