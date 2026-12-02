@@ -1,128 +1,61 @@
 # Standard format for Figma component documentation
 
-Draft 1. Based on the "CCMS design components" page in the NICE Design System kit file (read only). Expect this to change as the team tweaks it.
+Draft 1, based on the "CCMS design components" page in the NICE Design System kit (read only). Expect changes.
 
-This is the standard to follow whenever a sketch, pattern or design from this project is turned into Figma content. It applies only after the designer has asked for it and has given a link to the page it should go on (see `.kiro/steering/figma.md`). It never applies to the NICE Design System kit or any other library, which are read only.
+Follow this whenever a sketch, pattern or design goes into Figma: only after the designer asks and links the target page (`.kiro/steering/figma.md`). Never in the kit or any library.
 
-## The two parts
+## Two parts
 
-Each component has two kinds of frame, side by side, on the page the designer named:
-
-1. A **documentation frame**: one per component. It explains the component.
-2. A **build frame**: one per component, grouped in a section called "Component builds". It holds the reusable component and its variants.
-
-Documentation tells people how it works. Build frames are what designers drag into their screens.
+Per component, side by side on the named page:
+1. A **documentation frame** explaining it.
+2. A **build frame**, in a "Component builds" section, holding the reusable component and variants that designers drag into screens.
 
 ## Part 1: documentation frame
 
-One frame per component, named exactly as the component is named in code, in sentence case (for example "Segmented button"). Frames sit in a row, 1788 wide, with a gap between them. Content is laid out top to bottom in this order. Leave out a section only if it does not apply.
+One per component, named as in code, sentence case ("Segmented button"). Frames sit in a row, 1788 wide, with gaps. Sections top to bottom in this order; omit only what does not apply.
 
-### 1. Header
+1. **Header**: a reusable `.header` component; only the title changes. Small label "NICE Design System - CCMS" (or the applicable project), large component name, thick full-width rule.
+2. **Overview**, two or three lines: what it is; when to use and not; origin, naming any source design system or NDS component and what differs ("Based on the NDS tag. Layout and size are the same, only the colours change"), with a link; status (sketch, ready, in the design system).
+3. **Anatomy**: annotated picture naming each part (container, label, icon, divider), one line each.
+4. **Structure and measurements**: measurement markers plus a list of height, minimum width, padding, gap, border width, radius. Token first, number in brackets: "Padding: spacing-sm (9px, 0.5rem) left and right", "Button height: 44px". Never a raw hex alone: colours are token names; if a token has no Figma variable, give the code token and say so.
+5. **States**, in order: Default (or Unselected), Hover, Selected, Active, Focus, Inactive (disabled), Error. Show focus on every focusable variant. Spec notes per state, one per line, in order:
+   - Background: token
+   - Text: token, type style
+   - Border: width, style, token
+   - Radius: token or value
+   - Text decoration, if any
 
-Every documentation frame starts with the same header, built once as a reusable component called `.header` and reused. Only the title changes.
-
-- Small label: "NICE Design System - CCMS" (use the project name that applies).
-- Large title: the component name.
-- A thick rule underneath, full width.
-
-### 2. Overview
-
-Two or three plain lines:
-
-- What it is, in one sentence.
-- When to use it, and when not to use it.
-- Where it came from. If it is based on another design system or an NDS component, name it and say what is different ("Based on the NDS tag. Layout and size are the same, only the colours change"). Link to the source.
-- Status: sketch, ready, or in the design system.
-
-### 3. Anatomy
-
-An annotated picture of the component with its parts named: container, label, icon, divider and so on. One short line per part.
-
-### 4. Structure and measurements
-
-The component with measurement markers drawn on it, plus a short list. Give every value as a design system token first and the number in brackets second.
-
-- Height, minimum width, padding, gap, border width, radius.
-- Example: "Padding: spacing-sm (9px, 0.5rem) left and right".
-- Example: "Button height: 44px".
-
-Never write a raw hex code on its own. Colours are always the token name. If the token has no Figma variable, write the code token and say so.
-
-### 5. States
-
-One heading per state, with the component shown beside its spec notes. Cover every state that applies, in this order: Default (or Unselected), Hover, Selected, Active, Focus, Inactive (disabled), Error. Show focus on every variant that can take focus, not just one.
-
-Spec notes under each state use these labels, in this order, one per line:
-
-- Background: token
-- Text: token, type style
-- Border: width, style, token
-- Radius: token or value
-- Text decoration, if any
-
-Colours are written as the Figma variable name and the code token together, for example "Border: 1px solid, border-selected (colours.$border-selected)". Type is written as the NDS type style, for example "Body small (Inter, regular)".
-
-### 6. Variants
-
-One heading per variant (for example "Two buttons" and "Three buttons"), each with the component shown and a note on how it differs.
-
-### 7. Responsive behaviour
-
-Show the component at each breakpoint, mobile first. Use the NDS breakpoint names: Extra small (xs), Small (sm), Medium (md), Large (lg). State the rule that changes the layout, for example "If the width is greater than 400px at xs, reflow to stacked buttons". Always show 320 wide.
-
-### 8. Content rules
-
-Plain English, sentence case. Give realistic labels, the shortest and longest label that fits, and what happens with long or missing content.
-
-### 9. Accessibility
-
-Required in this project. One line each:
-
-- Semantic element and role.
-- Keyboard use (keys, tab order, focus order).
-- Focus style (token) and that focus is not hidden.
-- Contrast: text and non-text pairs, and the ratio.
-- Target size: at least 24 by 24 pixels (the NDS controls here use 44).
-- What a screen reader announces, including state changes.
-- Reduced motion, if there is any motion.
-
-### 10. Links
-
-The preview page for the sketch or design, and the Figma frame it was based on, if any.
+   Colours give the Figma variable and code token: "Border: 1px solid, border-selected (colours.$border-selected)". Type gives the NDS style: "Body small (Inter, regular)".
+6. **Variants**: a heading per variant ("Two buttons", "Three buttons") with the component and how it differs.
+7. **Responsive behaviour**: each breakpoint, mobile first, with NDS names Extra small (xs), Small (sm), Medium (md), Large (lg). State the layout rule ("If the width is greater than 400px at xs, reflow to stacked buttons"). Always show 320 wide.
+8. **Content rules**: plain English, sentence case; realistic labels, shortest and longest that fit, long and missing content.
+9. **Accessibility** (required), one line each: semantic element and role; keyboard (keys, tab and focus order); focus style token and that focus is never hidden; contrast pairs and ratios; target size at least 24 by 24 (NDS controls here use 44); screen reader announcements including state changes; reduced motion if any.
+10. **Links**: the preview page and the source Figma frame, if any.
 
 ## Part 2: build frame
 
-Build frames sit in one section called "Component builds". One frame per component.
+One per component, in the "Component builds" section.
 
-### Naming
+**Naming**
+- Frame: the project's existing prefix plus name ("MH - <Component name>" in the CCMS file).
+- Component: the part name, sentence case ("Segmented button one", "Segmented button middle two", "Segmented button three" where position changes shape).
+- Example instances keep the component name.
 
-- Frame: "MH - <Component name>" in the CCMS file today. Use the prefix the project already uses, then the component name.
-- Component: the name of the part, in sentence case (for example "Segmented button one", "Segmented button middle two", "Segmented button three" when a part has a different shape in different positions).
-- Instances used in examples keep the component name.
+**Variant properties**: each component is a component set with `Property=Value` pairs, named consistently:
+- `Breakpoint`: Large, Medium, Small, Extra small. Identical md, sm and xs may combine as "Md/Sm/Es" (as the segmented button does), but separate values map better to code.
+- `State`: Unselected, Hover, Selected, Focus, Inactive, plus Active or Error where they apply.
+- Other properties (variant, size) only if the component has them.
 
-### Variant properties
+Lay variants out as a grid: states down, breakpoints across, each row labelled with its state.
 
-Each component is a component set. Variant properties use `Property=Value` pairs, with the same names across the file:
+**Variables, not values**: every fill, stroke, radius, spacing and text style uses a design system variable or style, grouped as the design system does (`background/bg-secondary`, `border/border-selected`, `text/text-link`, `spacing/spacing-sm`, `Desktop/Small`, `Mobile/Small`). If one is missing, stop and tell the designer so the design system team can add it. Never create one in a library.
 
-- `Breakpoint`: Large, Medium, Small, Extra small. If Medium, Small and Extra small are identical, they may be combined as "Md/Sm/Es" (the current file does this for the segmented button). Prefer separate values so they map to the code breakpoints.
-- `State`: Unselected, Hover, Selected, Focus, Inactive. Add Active or Error where they apply.
-- Other properties (variant, size) only if the component really has them.
+**Hidden helpers**: do not add the hidden "CCMS Delete" work-in-progress instance the current file uses. Say in the overview if a build is not final.
 
-Order variants as a grid: States down, Breakpoints across. Label each row on the left with the state name.
-
-### Variables, not values
-
-Every fill, stroke, radius, spacing and text style in a build uses a design system variable or style, never a raw value. Variable names follow the design system's grouping, for example `background/bg-secondary`, `border/border-selected`, `text/text-link`, `spacing/spacing-sm`, and type styles such as `Desktop/Small` and `Mobile/Small`. If a needed variable does not exist, stop and tell the designer, so the design system team can add it. Do not create a new one in a library file.
-
-### Hidden helpers
-
-The current file has a hidden "CCMS Delete" instance in each build frame. It marks frames as work in progress. Do not add it. Say in the frame's overview if a build is not final.
-
-## Where it goes
-
-- Only on a page the designer has linked, in that request. Place new frames in empty space, clear of anything already there, under a heading "From code: <name> <date>".
-- Never inside the NICE Design System kit or any library. Never move, rename or delete anything that is already in Figma.
-- The code stays the source of truth. Anything changed in Figma comments is changed here and sent again.
+## Placement
+- Only on the page linked in that request, in empty space, under "From code: <name> <date>".
+- Never in the kit or a library. Never move, rename or delete existing Figma content.
+- Code is the source of truth: changes from Figma comments are made here and sent again.
 
 ## Mapping to this project
 
@@ -132,22 +65,18 @@ The current file has a hidden "CCMS Delete" instance in each build frame. It mar
 | Overview, when to use | `sketch.json` description and the catalogue-style guidance |
 | States | The states shown in the demo |
 | Spec notes (tokens) | `_tokens.scss` and the SCSS module |
-| Responsive behaviour | The 320 to 1200 screenshots from `npm run check` |
+| Responsive behaviour | The 320 and 1200 screenshots from `npm run check`, plus the layout rules at each breakpoint |
 | Accessibility block | The checks in `accessibility.md` and the automated check report |
 | Build frame variants | The props of the component and its state classes |
 
 ## Figma variables and code tokens
 
-Use this table to write spec notes ("Border: border/border-selected (colours.$border-selected)") and to check builds. It was compiled on 30 November 2026 by reading the NICE Design System kit library (read only) and comparing it with `catalogue/tokens.md` and nds-core 4.1.0.
+For spec notes ("Border: border/border-selected (colours.$border-selected)") and checking builds. Compiled 30 November 2026 from the NICE Design System kit (read only), `catalogue/tokens.md` and nds-core 4.1.0. Found by name search: a large sample, not guaranteed complete.
 
-How sure each row is:
-
-- **Matched**: the Figma value was read and is the same colour as the code token.
-- **By name**: the variable exists in the kit but its value was not read. The code token is the one with the same meaning. Check the value before relying on it.
-- **Differs**: the names or values do not line up. Read the note.
-- **No token**: there is no general code token. Do not use it in new work without asking the design system team.
-
-The search found variables by name, so this is a large sample, not a guaranteed complete list.
+- **Matched**: Figma value read; same colour as the code token.
+- **By name**: variable exists, value not read; code token has the same meaning. Check before relying on it.
+- **Differs**: names or values do not line up; see note.
+- **No token**: no general code token. Ask the design system team before using it in new work.
 
 ### Text
 
@@ -213,11 +142,11 @@ The search found variables by name, so this is a large sample, not a guaranteed 
 
 ### Primitives and data colours
 
-`Colour/...` primitives (for example `Colour/purple-400`, the same colour as `custom-purple-1`) and `data/colour-1` to `data/colour-5` exist in the kit. Never use primitives directly in a build or spec note. Use the alias variable above. Code has no data colour tokens: charts are a gap.
+The kit has `Colour/...` primitives (such as `Colour/purple-400`, the same as `custom-purple-1`) and `data/colour-1` to `data/colour-5`. Never use primitives in builds or spec notes; use the alias variables above. Code has no data colour tokens: charts are a gap.
 
 ### Spacing
 
-Figma spacing is shown at desktop size. Code spacing scales with the root font size, so the Figma number is slightly larger than the code number. The step is the same.
+Figma shows spacing at desktop size; code scales with root font size, so Figma numbers are slightly larger. The steps match.
 
 | Figma variable | Figma value | Code token | Code value | Status |
 |---|---|---|---|---|
@@ -231,15 +160,15 @@ Figma spacing is shown at desktop size. Code spacing scales with the root font s
 | `spacing/spacing-xxl` | not read | `spacing.$xx-large` | 64 | By name |
 | `spacing/spacing-xxxl` | not read | none | | No token |
 
-Some builds also use a second set, `SpacingNew/3-desktop` (9), `3-tablet` (8), `4-desktop` (18) and `4-tablet` (16). It is the same scale per breakpoint. Prefer `spacing/...` in new builds.
+Some builds use `SpacingNew/3-desktop` (9), `3-tablet` (8), `4-desktop` (18) and `4-tablet` (16): the same scale per breakpoint. Prefer `spacing/...` in new builds.
 
 ### Radius
 
-`Radius/sm`, `Radius/md` and `Radius/lg` exist in the kit as primitives. The code has no radius tokens. Write the value in the spec note and flag it as not yet a token.
+The kit has `Radius/sm`, `md` and `lg` primitives; code has no radius tokens. Write the value and flag it as not yet a token.
 
 ### Type
 
-Text styles come in `Desktop/...` and `Mobile/...` pairs. Map them by name to the typography mixins.
+Styles come in `Desktop/...` and `Mobile/...` pairs; map by name to typography mixins.
 
 | Figma style | Code |
 |---|---|
@@ -251,15 +180,14 @@ Text styles come in `Desktop/...` and `Mobile/...` pairs. Map them by name to th
 | `Tag`, `Accordion Heading`, `Header Navigation Text Link` | Belong to their components. Do not use them elsewhere |
 | `System docs/...` (Atkinson Hyperlegible) | Only for documentation frames, never for the component itself |
 
-### Colours in the kit that are not design system colours
+### Kit colours outside the design system
 
-The CCMS Tags frame gives the success, info and caution tag text as colours that are not in the design system palette (only the error red is). Those tags cannot be built from tokens as drawn. Treat them as a gap for the design system team. Do not copy the values.
+The CCMS Tags frame draws success, info and caution tag text in colours outside the palette (only error red is in it). They cannot be built from tokens as drawn: a gap for the design system team. Do not copy the values.
 
-## Open questions for the next draft
-
-- Should `Md/Sm/Es` stay combined, or be split into separate values?
-- Should the "Overview" block record the status (sketch, ready, in design system) as a visible tag?
-- Where should the build section live in the file, and who owns it?
-- The kit's button names are one step off from code (Figma "secondary" is code "primary"). Should the kit or the code names change?
-- Should the CCMS status tag colours become design system tokens, or should the tags use the existing status colours?
-- Should the code gain radius tokens to match `Radius/sm`, `md` and `lg`?
+## Open questions
+- Keep `Md/Sm/Es` combined, or split?
+- Show status (sketch, ready, in design system) as a visible tag in the Overview?
+- Where does the build section live in the file, and who owns it?
+- Kit button names are one step off from code (Figma "secondary" is code "primary"): which side changes?
+- Should CCMS status tag colours become tokens, or use existing status colours?
+- Should code gain radius tokens for `Radius/sm`, `md` and `lg`?
