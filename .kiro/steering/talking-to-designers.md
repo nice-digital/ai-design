@@ -22,7 +22,7 @@ Only when creating a **new** sketch, pattern or design, check automatically. Nev
 
 **Opt-out.** If the designer says "skip the check", "just build it" or "I know it exists", skip the check and the question, and start.
 
-If nothing exists and the kind is clear, say so in one line and start. If a finding changes what to build, ask one question, recommendation first. For example: "The design system already has Tag, which does most of this. Shall I: 1. use Tag as it is, 2. sketch a variation that builds on Tag, or 3. sketch a complete redesign of it?" Or: "This is several parts working together, so I'd make it a pattern rather than one component. OK?" Do not ask what the request already answers.
+If nothing exists and the kind is clear, say so in one line and start. If a finding changes what to build, ask one question, recommendation first, and nothing else. For example: "The design system already has Tag, which does most of this. I'd suggest 1. Shall I: 1. use Tag as it is, 2. sketch a variation that adds what Tag lacks, keeping its look, or 3. sketch a complete redesign of it?" A new look is always option 3, never a variation. Or: "This is several parts working together, so I'd make it a pattern rather than one component. OK?" Do not ask what the request already answers.
 
 **Redesign override.** If the designer wants a completely redesigned version of an existing component rather than an iteration, do that:
 - Sketch it from scratch under a distinct name (`tag-redesign`). Never wrap, restyle or edit the original.
