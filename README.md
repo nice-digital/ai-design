@@ -88,43 +88,33 @@ Optional: `npm run sources -- sync` fetches read-only copies of the other NICE p
 
 ### Running in a dev container (optional)
 
-A dev container runs the workspace, the preview and the Kiro agent inside a Docker container, so the agent cannot reach the rest of your machine. Use it if you want that protection. It is set up in `.devcontainer/`. Kiro supports this natively from version 1.5 (see Kiro's [Dev Containers guide](https://kiro.dev/docs/ide/remote-development/dev-containers/)); no extension is needed.
+A dev container runs the workspace, the preview and the Kiro agent inside a Docker container, so the agent can change this project folder but nothing else on your machine. Use it if you want that protection. It is set up in `.devcontainer/`. Kiro supports this natively from version 1.5 (see Kiro's [Dev Containers guide](https://kiro.dev/docs/ide/remote-development/dev-containers/)); no extension is needed.
 
-Needs: Kiro 1.5 or later, and Docker Desktop (or another Docker-compatible engine) running.
+Needs: Kiro 1.5 or later, Docker Desktop running, and a CodeArtifact login in `~/.npmrc` (step 1 of "Setting up").
 
-**On your own machine**
+1. **Once per Windows machine**, give Kiro a `HOME` variable so the container can find your `.npmrc`. In PowerShell:
 
-1. Open this folder in Kiro.
-2. In the command palette run "Dev Containers: Reopen in Container", and approve workspace trust.
+   ```powershell
+   [Environment]::SetEnvironmentVariable("HOME", $env:USERPROFILE, "User")
+   ```
+
+   Then quit and restart Kiro so it picks this up. Not needed on macOS or Linux.
+2. Open this folder in Kiro, run "Dev Containers: Reopen in Container" from the command palette, and approve workspace trust.
 3. Wait for the first build. It takes several minutes: it builds the image, installs the dependencies and Chromium for the checks, and fetches the NICE source projects. "Dev Containers: Show Container Log" shows progress.
 4. In the container's terminal run `uname -s` (it should say `Linux`) and `id` (it should say `node`), then `npm run check`, which should end with "All checks passed".
 5. Sign in to Kiro and connect Figma again: a container window has its own sign-in and chat history. Then carry on as in "Setting up" from step 3. The preview is forwarded, so http://localhost:3000 works in your own browser.
 
-In this mode the project folder on your machine is mounted into the container, so the agent can change files in this folder (as it can outside a container) but nothing else on your machine. On Windows a mounted folder is slower for the preview.
-
-**Stronger: nothing from your machine mounted**
-
-Clone the repository on a Linux machine instead: a WSL2 distribution with Windows drive mounting turned off, a virtual machine, or a server. Connect to it from Kiro with Remote SSH ([guide](https://kiro.dev/docs/ide/remote-development/ssh/)), open the folder there, make sure Docker runs on that machine, and run "Dev Containers: Reopen in Container". The container is built on that machine and none of your own files are reachable.
-
-With WSL2:
-
-1. Clone into the Linux home (for example `~/projects/ai-design`), not under `/mnt/c`. A repository on the Windows drive is slow from WSL, and WSL warns about it. Clone over HTTPS; WSL has none of your Windows git sign-in, so if the repository is private use a fine-grained token limited to this repository.
-2. In Docker Desktop, turn on Settings > Resources > WSL integration for the distribution, and check `docker ps` works in WSL.
-3. Kiro has no direct WSL connection, so run an SSH server in WSL on port 2222 (Windows may already use 22): install `openssh-server`, set `Port 2222` in `/etc/ssh/sshd_config`, run `sudo service ssh start`, and add your Windows public key to `~/.ssh/authorized_keys` in WSL.
-4. In Kiro, "Kiro: Connect to Host…" with `ssh -p 2222 <wsl-user>@localhost`, open the folder, then "Dev Containers: Reopen in Container".
-5. Once everything works, cut WSL off from the Windows drive: add `[automount]` and `enabled = false` to `/etc/wsl.conf`, then run `wsl --shutdown` from PowerShell.
-
 What is and is not isolated:
 
-- The container has no access to your home folder, SSH keys, other projects or the Docker socket, and no `sudo`. Only the project folder is shared.
-- The other NICE projects are read from GitHub into `.sources/` inside the project, the same as on any machine. The container rewrites `git@github.com:` addresses to HTTPS, so no SSH key is needed; all three projects are public.
-- The agent can still reach the internet, and can push to the repository if you sign in to git inside the container. To stop pushing, do not sign in there.
-- `@nice-digital` packages come from NICE's CodeArtifact registry. The container reads `~/.npmrc` from the machine it runs on (in WSL, the one in WSL, not Windows), read-only. Log in there before opening the container (the platform team's CodeArtifact login command, or copy your Windows `.npmrc` across). The file must exist, or the container will not start. Tokens expire within 12 hours: if a rebuild fails on install, log in again. The agent can read this token while the container runs, so use a read-only registry role. Never commit a `.npmrc` with a token in it.
-- A container shares the kernel of the machine it runs on, so it is a strong guard against accidents but not a hard security boundary.
+- Only this project folder is shared with the container. It has no access to the rest of your machine, your SSH keys or the Docker socket, and no `sudo`.
+- `node_modules` is kept inside the container, so its Linux install never replaces the one on your machine. Both can be used side by side.
+- The other NICE projects are read from GitHub into `.sources/`, the same as outside the container. All three are public, so no git sign-in is needed.
+- `@nice-digital` packages come from NICE's CodeArtifact registry, using your `~/.npmrc`, shared read-only. The file must exist, or the container will not start. Tokens expire within 12 hours: if a rebuild fails on install, log in again. The agent can read this token while the container runs, so use a read-only registry role. Never commit a `.npmrc` with a token in it.
+- The agent can still reach the internet, and can push to the repository if git is signed in inside the container. Check with `git push --dry-run` in the container's terminal.
+- A container shares your machine's kernel, so it is a strong guard against accidents but not a hard security boundary.
 - Only open dev container configurations you trust: they can run commands and mount files.
 
 After changing `.devcontainer/`, run "Dev Containers: Rebuild Container". Rebuilding stops any agent work in progress and clears the chat history stored in the container; project files are kept.
-
 ### What connecting Figma gives you
 
 - **Figma to code:** paste a link to a frame and the agent can see it, read its structure, text, spacing and variables, and rebuild it with design system components.
