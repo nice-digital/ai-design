@@ -77,7 +77,7 @@ export default function ItemPage({ item, confirmDelete, deleteFailed, deleteReas
 						</Link>
 						{item.figma && (
 							<a className="ws-button ws-button--quiet" href={item.figma}>
-								Source in Figma
+								See this {what} in Figma
 							</a>
 						)}
 					</p>

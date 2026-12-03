@@ -54,6 +54,7 @@ export interface Item {
 	slug: string;
 	title: string;
 	description: string;
+	/** Link to the item in Figma: a figma.com address over https, or "" */
 	figma: string;
 	/** The request, in the designer's words, that this was first made from */
 	prompt: string;
@@ -86,6 +87,21 @@ const dirs = (dir: string): string[] =>
 				.map((d) => d.name)
 				.sort()
 		: [];
+
+/**
+ * Only a real Figma address is shown as a link, so a typo or anything unexpected
+ * in sketch.json or design.json never turns into a link on the preview.
+ */
+export const figmaLink = (value: unknown): string => {
+	if (typeof value !== "string" || value.trim() === "") return "";
+	try {
+		const url = new URL(value.trim());
+		const host = url.hostname.toLowerCase();
+		return url.protocol === "https:" && (host === "figma.com" || host.endsWith(".figma.com")) ? url.href : "";
+	} catch {
+		return "";
+	}
+};
 
 const readJson = (file: string): Record<string, unknown> => {
 	try {
@@ -228,7 +244,7 @@ const readItem = (kind: Kind, slug: string): Item => {
 		slug,
 		title: String(meta.title ?? slug),
 		description: String(meta.description ?? ""),
-		figma: String(meta.figma ?? ""),
+		figma: figmaLink(meta.figma),
 		prompt: String(meta.prompt ?? ""),
 		url: kind === "sketch" ? `/sketches/${slug}` : `/designs/${slug}`,
 		type: kind === "design" ? "design" : meta.type === "pattern" ? "pattern" : "component",

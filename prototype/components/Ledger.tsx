@@ -119,6 +119,12 @@ export const Ledger = ({
 								Checks and decisions
 								<span className="visually-hidden"> for {item.title}</span>
 							</Link>
+							{item.figma && (
+								<a className="ws-entry__more" href={item.figma}>
+									See in Figma
+									<span className="visually-hidden">: {item.title}</span>
+								</a>
+							)}
 						</div>
 					</li>
 				);
