@@ -162,3 +162,7 @@ Open these in the editor during the guardrails section:
 ### Talking point
 
 "The guardrails are not hidden. They are files you can open, read and change through the design system team, and the assistant follows them every time."
+
+
+quick prompt: make a new sketch nds-tag component, using the GDS colour palette and tints
+
