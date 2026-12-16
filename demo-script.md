@@ -34,6 +34,14 @@
 ## 13:00 to 18:00 Demo 1: rebuild with the existing Tag
 
 - Say the sketch is deleted. Paste prompt 1 (below).
+```
+Make a new sketch called multi-select-combo-box. It is a combo box where
+people type to filter a list of options and can select several. Selected
+options appear as NDS Tag components with a remove button, plus a clear
+all option. Use realistic NICE content, for example selecting topics such
+as "Cardiovascular conditions" or "Diabetes". It must work with keyboard
+and screen readers, and on a 320 pixel wide screen first.
+```
 - Narrate what you see:
   - It checks the catalogue first, finds Tag, and builds on it.
   - It checks for existing sketches and candidates.
@@ -44,6 +52,18 @@
 ## 18:00 to 25:00 Demo 2: new colours (guardrail moment)
 
 - Paste prompt 2 (below).
+```
+Make a new sketch called multi-select-combo-box-colours. It is a combo
+box where people type to filter a list and can select several options.
+Selected options appear as tags. Offer the full range of tag colours
+used by the GOV.UK tag component (grey, green, turquoise, blue, light
+blue, purple, pink, red, orange, yellow), each with its tinted background
+and darker text. These colours are not in our tokens, so add them as
+alias tokens inside the sketch only, mapped to the nearest NDS palette
+colours. Show every colour in the demo, for example by NICE topic area.
+Colour must never be the only way to tell tags apart, and all text must
+pass contrast. Log it as a decision.
+```
 - Narrate what you see:
   - The colours are not in NDS tokens. The system will not use raw hex values.
   - New colours are allowed only as alias tokens inside the sketch, mapped to the nearest palette colour.
